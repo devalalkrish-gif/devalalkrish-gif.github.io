@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="matrix">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devalal Krishnan D | QA Lead Portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a software QA tester. It lists technical skills, soft skills, education and an email contact. It has a Matrix digital rain background.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--ink:#14213d;--hi:#2f55e0;--a:#cddcff;--b:#ffd9e4;--c:#d3f0df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10172a;--ink:#eef2ff;--hi:#91a9ff;--a:#243766;--b:#5a2b41;--c:#1f4a38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10172a;--ink:#eef2ff;--hi:#91a9ff;--a:#243766;--b:#5a2b41;--c:#1f4a38;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:62rem;margin:auto;padding:0 1.25rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav .w{display:flex;gap:1rem;align-items:center;padding-block:.6rem}
+#bar{height:3px;background:var(--hi);width:0}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--ink);border-radius:2rem;padding:.3rem 1rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#theme{margin-left:auto}
+.hero{position:relative;min-height:34rem;display:flex;align-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;width:100%}
+h1{font-size:clamp(2.75rem,11vw,7.5rem);line-height:.88;letter-spacing:-.045em;margin:0 0 1.5rem}
+h2{font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;margin:0 0 1.25rem}
+h3{font-size:1.6rem;margin:0 0 .5rem}
+p{max-width:36rem;margin:0 0 1rem}
+section,footer{padding-block:3.5rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.card{text-align:left;border:0;border-radius:1rem;padding:1.5rem;min-height:15rem;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card:first-child{grid-column:1/-1;min-height:19rem}
+[hidden]{display:none!important}
+ol{list-style:none;padding:0;border-left:2px solid var(--hi)}
+li{padding:0 0 1.75rem 1.25rem}
+dialog{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:1rem;width:min(34rem,92vw);padding:1.5rem}
+dialog::backdrop{background:#0008}
+.mail{font-size:clamp(1rem,4vw,1.35rem);font-weight:700;overflow-wrap:anywhere;user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+/* Matrix theme */
+:root[data-theme="matrix"]{--bg:#000000;--ink:#d8ffe0;--hi:#00FF41;--a:#06270f;--b:#0a3216;--c:#041d0b;color-scheme:dark}
+:root[data-theme="matrix"] body{font-family:ui-monospace,monospace}
+#rain{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none}
+:root[data-theme="matrix"] #rain{display:block}
+:root[data-theme="matrix"] :is(nav,.hero .w>*,section,footer,dialog){background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+:root[data-theme="matrix"] :is(section,footer){border-radius:1rem;margin-bottom:2rem}
+:root[data-theme="matrix"] .hero .w>*{width:fit-content;padding:.25rem .75rem;border-radius:.75rem}
+:root[data-theme="matrix"] .card{border:1px solid #00FF41}
+:root[data-theme="matrix"] :is(.hero canvas,#theme){display:none}
+#mode{display:none;position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;background:var(--bg)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+.cta a{border:2px solid var(--hi);border-radius:2rem;padding:.4rem 1.2rem;text-decoration:none;background:var(--bg)}
+.cta a:first-child{background:var(--hi);color:var(--bg);font-weight:700}
+.run{list-style:none;border:0;padding:0;margin:0}
+.run li{padding:0;animation:in .4s both}
+.run li::before{content:"✓ ";color:var(--hi);font-weight:700}
+.run li:nth-child(2){animation-delay:.4s}
+.run li:nth-child(3){animation-delay:.8s}
+.run li:nth-child(4){animation-delay:1.2s}
+@keyframes in{from{opacity:0;transform:translateX(-1rem)}}
+.hero{padding-block:3rem}
+.chips li{transition:transform .2s}
+.chips li:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.run li{animation:none}.chips li{transition:none}}
+@media print{nav,#rain,#mode,.cta,#copy,.hero canvas{display:none!important}:root,:root[data-theme]{--bg:#fff;--ink:#000;--hi:#000}.hero{min-height:0}}
+nav .w{flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0 0 2.5rem;border:0}
+.chips li{border:1px solid var(--hi);border-radius:.6rem;padding:.6rem 1rem}
+.tasks{list-style:disc;padding-left:1.2rem;margin:0 0 2.5rem;max-width:44rem}
+.tasks li{padding:0 0 .35rem}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme">Theme</button></div><div id="bar"></div></nav>
+<header class="hero"><canvas aria-hidden="true"></canvas><div class="w"><h1>Devalal<br>Krishnan D</h1><p>QA Lead with 6 years of QA experience in web application testing.</p><div class="cta"><a href="mailto:devalalkrish@gmail.com">Email me</a><a href="#projects">See my projects</a><a href="https://www.linkedin.com/in/devalal-krishnan-d-9a53a5197/" target="_blank" rel="noopener">LinkedIn</a></div><ul class="run" aria-label="Core skills"><li>Manual testing</li><li>Functional testing</li><li>Regression testing</li><li>Bug reporting in Jira</li></ul></div></header>
+<main>
+<section class="w" id="about"><h2>About me</h2><p>I’m a QA Lead at QAWebprints Infocrp LLP with 6 years of QA experience. I’ve tested compliance and e-commerce web applications, and I coordinate day-to-day QA work from test planning to release sign-off. I’m currently learning test automation with Playwright.</p></section>
+<section class="w" id="skills"><h2>Technical skills</h2><ul class="chips"><li>Software QA testing</li><li>Manual testing</li><li>Test case preparation</li><li>Bug reporting and Jira</li><li>Functional and regression testing</li><li>Documentation and reporting</li></ul><h2>Soft skills</h2><ul class="chips"><li>Communication</li><li>Teamwork</li><li>Problem solving</li><li>Time management</li><li>Adaptability</li><li>Analytical thinking</li></ul></section>
+<section class="w" id="tools"><h2>Tools</h2><ul class="chips"><li>Jira: defects and project coordination</li><li>TestRail: test cases, execution and documentation</li><li>Visual Studio Code: testing and automation practice</li><li>Playwright: currently learning</li></ul></section>
+<section class="w" id="experience"><h2>Work experience</h2><h3>QA Lead</h3><p>QAWebprints Infocrp LLP. Total QA experience: 6 years.</p><ul class="tasks"><li>Coordinate daily QA activities and assign testing tasks</li><li>Prepare, review and maintain test cases and scenarios</li><li>Monitor defects and work with development teams on timely fixes</li><li>Track progress, flag risks and update stakeholders</li><li>Support test planning, execution and release validation</li><li>Review results and check coverage before QA sign-off</li><li>Guide team members on testing questions and QA processes</li></ul></section>
+<section class="w" id="projects"><h2>Projects</h2><h3>Compliance web application</h3><p>QA Engineer. Manual testing across multiple testing cycles.</p><ul class="tasks"><li>Designed and executed test cases and scenarios from business and functional requirements</li><li>Performed functional, regression, integration and end-to-end testing</li><li>Logged and tracked defects in Jira, then verified fixes and new features</li><li>Maintained test documentation, including the Requirement Traceability Matrix</li><li>Worked with developers, business analysts and QA before production releases</li><li>Joined testing reviews and gave feedback on product quality</li></ul><h3>E-commerce web application</h3><p>Manual testing across different testing environments.</p><ul class="tasks"><li>Ran functional, regression and end-to-end tests on application modules</li><li>Validated business workflows against requirements</li><li>Reported and tracked defects in Jira and verified fixes</li><li>Worked with developers and QA to resolve issues</li><li>Supported release testing and deployment readiness</li></ul></section>
+<section class="w" id="education"><h2>Education</h2><p>Bachelor of Technology (B.Tech)</p></section>
+</main>
+<footer class="w" id="contact"><h2>Get in touch</h2><p class="mail">devalalkrish@gmail.com</p><button id="copy">Copy email</button><p><a href="https://www.linkedin.com/in/devalal-krishnan-d-9a53a5197/" target="_blank" rel="noopener">View my LinkedIn profile</a></p></footer>
+<canvas id="rain" aria-hidden="true"></canvas>
+<script>
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';draw()};
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('.mail').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Press and hold the email to copy'}};
+addEventListener('scroll',()=>$('#bar').style.width=100*scrollY/(root.scrollHeight-innerHeight||1)+'%');
+const cv=$('canvas'),x=cv.getContext('2d');let m={x:-999,y:-999};
+function draw(){const w=cv.width=cv.offsetWidth,h=cv.height=cv.offsetHeight;x.fillStyle=getComputedStyle(root).getPropertyValue('--hi');
+for(let i=14;i<w;i+=28)for(let j=14;j<h;j+=28){const n=Math.max(0,1-Math.hypot(i-m.x,j-m.y)/160);x.globalAlpha=.18+n*.6;x.beginPath();x.arc(i,j,1.5+n*7,0,7);x.fill()}}
+$('.hero').onpointermove=e=>{const r=cv.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top};draw()};
+addEventListener('resize',draw);draw();
+// Matrix digital rain
+const rc=$('#rain'),g=rc.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const KANA='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン',SET=KANA+'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',F=16;
+let cols=[],raf=0,last=0;
+const pick=()=>SET[Math.random()*SET.length|0];
+const column=h=>({y:-Math.random()*h,v:.35+Math.random()*.85,row:null,ch:''});
+function glyph(ch,i,row,color,glow){const flip=KANA.includes(ch);g.save();g.translate(i*F+(flip?F:0),row*F);if(flip)g.scale(-1,1);g.fillStyle=color;g.shadowColor='#00FF41';g.shadowBlur=glow;g.fillText(ch,0,0);g.restore()}
+function step(){g.fillStyle='rgba(0,0,0,0.05)';g.fillRect(0,0,innerWidth,innerHeight);
+cols.forEach((c,i)=>{c.y+=c.v;const row=Math.floor(c.y);if(row===c.row||row<0)return;
+if(c.row!==null){g.fillStyle='#000';g.fillRect(i*F,(c.row-1)*F+3,F,F);glyph(c.ch,i,c.row,'#00FF41',4)}
+c.row=row;c.ch=pick();glyph(c.ch,i,row,'#CCFFCC',10);
+if(row*F>innerHeight&&Math.random()>.95)cols[i]=column(30)})}
+function size(){const r=devicePixelRatio||1;rc.width=innerWidth*r;rc.height=innerHeight*r;g.setTransform(r,0,0,r,0,0);g.font=F+'px monospace';
+cols=Array.from({length:Math.ceil(innerWidth/F)},()=>column(innerHeight/F));for(let n=0;n<60;n++)step()}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last>50){last=t;step()}}
+function run(){cancelAnimationFrame(raf);if(root.dataset.theme==='matrix'&&!calm.matches)raf=requestAnimationFrame(loop)}
+addEventListener('resize',size);
+calm.addEventListener('change',run);
+root.dataset.theme='matrix';size();run();
+</script>
+</body>
+</html>
